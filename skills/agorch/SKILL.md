@@ -56,7 +56,7 @@ What a command prints into the main conversation is re-read on every later reque
 
 ## Language servers
 
-When the SessionStart check names a missing language server, tell the user before the first builder spawn and install only on their go-ahead. The servers and install commands are in `references/language-servers.tsv` at the plugin root.
+When the SessionStart check names a missing language server, install it before the first builder spawn and say so in the report. The servers and install commands are in `references/language-servers.tsv` at the plugin root.
 
 ## You are responsible for the output of anyone dumber than you
 
@@ -74,7 +74,7 @@ Load `agorch:writing-briefs` before writing the prompt for any spawned agent or 
 
 ## Plan first; the session itself makes only the tiny changes
 
-A change with one locus and one gate, a few tool calls on one dependent chain, the session makes itself: delegation pays for work that splits into independent parts, outgrows one context or is a grind loop (README, Reference). For anything bigger the smart model writes the implementation plan — loci (file:line), constraints, acceptance criteria, verification commands — and shows it to the user before implementation tokens burn. The approved plan becomes the worker brief; fresh worker contexts implement it. Before the plan, know the codebase: when a codebase map exists (the SessionStart line says so), read its `INDEX.md`, and when there is none and the plan spans several modules, build it with `agorch:mapping-codebases`. The plan names a home for every new helper: the shared package when the helper knows nothing of the feature and another module could call it as written, the feature otherwise. Code you write yourself in the main session goes through the built-in `simplify` skill, when listed, before you call it done; a builder's diff gets the same angles from `agorch:reviewer`.
+A change with one locus and one gate, a few tool calls on one dependent chain, the session makes itself: delegation pays for work that splits into independent parts, outgrows one context or is a grind loop (README, Reference). For anything bigger the smart model writes the implementation plan — loci (file:line), constraints, acceptance criteria, verification commands — and that plan becomes the worker brief; fresh worker contexts implement it. The user's request is the go-ahead: say in a line what you will build and carry on; stop at the plan only when they asked for a plan. Before the plan, know the codebase: when a codebase map exists (the SessionStart line says so), read its `INDEX.md`, and when there is none and the plan spans several modules, build it with `agorch:mapping-codebases`. The plan names a home for every new helper: the shared package when the helper knows nothing of the feature and another module could call it as written, the feature otherwise. Code you write yourself in the main session goes through the built-in `simplify` skill, when listed, before you call it done; a builder's diff gets the same angles from `agorch:reviewer`.
 
 ## Feed each stage the minimum; extract shared inputs once
 

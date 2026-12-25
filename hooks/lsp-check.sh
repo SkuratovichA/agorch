@@ -41,4 +41,4 @@ while IFS="$tab" read -r marker language plugin binary install || [ -n "$marker"
 done < "$table"
 [ -n "$items" ] || exit 0
 
-jq -n --arg items "$items" '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: ("Language server missing for this project; builders use it for navigation and diagnostics. " + $items + ". Tell the user, and install only on their go-ahead.")}}'
+jq -n --arg items "$items" '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: ("Language server missing for this project; builders use it for navigation and diagnostics. " + $items + ". Install it before the first builder spawn and say so in the report.")}}'
